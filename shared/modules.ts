@@ -1,0 +1,130 @@
+import type {ModuleDescriptor} from './types.ts';
+
+export const CORE_MODULES: readonly ModuleDescriptor[] = [
+  {
+    id: 'incident-management',
+    index: '01',
+    title: 'Incident Management',
+    shortTitle: 'Incidents',
+    group: 'operations',
+    status: 'Foundation Ready',
+    summary:
+      'Maintains the deterministic catalog of emergency incidents, severity levels, geographic sectors, and authoritative incident lifecycle identifiers.',
+    responsibilities: [
+      'Register and inspect deterministic emergency incident scenarios',
+      'Track incident priority, sector location, and current ownership posture',
+      'Provide clean incident selection context across all simulation modules',
+    ],
+    plannedInputs: ['Scenario seed selection', 'Incident creation or reset commands'],
+    plannedOutputs: ['Authoritative incident registry', 'Selected incident context'],
+    backendEndpoint: '/api/incidents',
+  },
+  {
+    id: 'coordinator-simulation',
+    index: '02',
+    title: 'Independent Coordinator Simulation',
+    shortTitle: 'Coordinators',
+    group: 'operations',
+    status: 'Foundation Ready',
+    summary:
+      'Models disconnected regional coordinators (Coordinator A and Coordinator B) recording local responder acceptance independently without shared memory.',
+    responsibilities: [
+      'Simulate isolated local state views for Coordinator A and Coordinator B',
+      'Record local responder acceptance actions with logical sequence numbers',
+      'Queue outbound ownership claims during network separation',
+    ],
+    plannedInputs: ['Coordinator claim actions', 'Responder assignment selections'],
+    plannedOutputs: ['Per-coordinator local ownership tables', 'Queued message outboxes'],
+    backendEndpoint: '/api/coordinators',
+  },
+  {
+    id: 'network-partition',
+    index: '03',
+    title: 'Network Partition Simulator',
+    shortTitle: 'Partitions',
+    group: 'reconciliation',
+    status: 'Foundation Ready',
+    summary:
+      'Controls intermittent link connectivity, simulated partition windows, message delay, packet duplication, and out-of-order message delivery.',
+    responsibilities: [
+      'Toggle deterministic network partition and reconnection phases',
+      'Inject controlled message delay, duplication, and reordering',
+      'Visualize in-flight messages awaiting delivery across the link',
+    ],
+    plannedInputs: ['Partition toggle', 'Delay/duplication/reordering parameters'],
+    plannedOutputs: ['In-flight message queue', 'Deterministic delivery schedule'],
+    backendEndpoint: '/api/network',
+  },
+  {
+    id: 'ownership-state-machine',
+    index: '04',
+    title: 'Ownership Reconciliation',
+    shortTitle: 'Reconciliation',
+    group: 'reconciliation',
+    status: 'Foundation Ready',
+    summary:
+      'Classifies valid, stale, duplicate, and conflicting ownership events, distinguishes provisional claims from committed ownership, and provides authorised conflict resolution.',
+    responsibilities: [
+      'Govern transitions between Unassigned, Committed, and Unresolved conflict states',
+      'Classify delivered events as VALID, STALE, DUPLICATE, CONFLICT, or UNRESOLVED',
+      'Execute authorised human conflict resolution on the backend',
+    ],
+    plannedInputs: ['Delivered ownership messages', 'Authorised resolution actions'],
+    plannedOutputs: ['Validated ownership states', 'Deterministic transition traces'],
+    backendEndpoint: '/api/incidents/:id/reconcile',
+  },
+  {
+    id: 'baseline-comparison',
+    index: '05',
+    title: 'Performance Comparison',
+    shortTitle: 'Comparison',
+    group: 'evaluation',
+    status: 'Foundation Ready',
+    summary:
+      'Compares the First-Arrival-Wins baseline against Versioned Conflict-Aware Ownership under identical simulated network conditions with multi-run metrics and charts.',
+    responsibilities: [
+      'Compare simplified First-Arrival-Wins baseline against versioned epoch tracking',
+      'Surface silent rejections, stale acceptance errors, and split-brain violations',
+      'Demonstrate honest trade-offs across repeatable seeded experiment runs',
+    ],
+    plannedInputs: ['Experiment seed and run count', 'Network impairment parameters'],
+    plannedOutputs: ['Comparative metric charts', 'Per-run experiment results table'],
+    backendEndpoint: '/api/experiments/run',
+  },
+  {
+    id: 'evaluation-metrics',
+    index: '06',
+    title: 'Evaluation Metrics',
+    shortTitle: 'Metrics',
+    group: 'evaluation',
+    status: 'Foundation Ready',
+    summary:
+      'Quantifies simulation outcomes using deterministic measurements including conflict count, silent overwrite rate, convergence latency, and message overhead.',
+    responsibilities: [
+      'Compute conflict detection precision and reconciliation latency in logical steps',
+      'Measure duplicate message suppression and split-brain duration',
+      'Compare tracked state-machine metrics directly against baseline metrics',
+    ],
+    plannedInputs: ['Reconciled simulation log', 'Baseline run outputs'],
+    plannedOutputs: ['Comparative tabular metrics', 'Convergence summary indicators'],
+    backendEndpoint: '/api/metrics',
+  },
+  {
+    id: 'event-history',
+    index: '07',
+    title: 'Event History and Audit Timeline',
+    shortTitle: 'Audit Timeline',
+    group: 'evaluation',
+    status: 'Foundation Ready',
+    summary:
+      'Preserves an immutable, step-indexed chronological ledger of local claims, partition boundaries, reordered deliveries, and ownership reconciliations.',
+    responsibilities: [
+      'Record every backend state mutation with logical clock and origin node',
+      'Filter audit events by incident, coordinator, or anomaly class',
+      'Support repeatable deterministic walkthroughs for instruction and review',
+    ],
+    plannedInputs: ['Simulation domain events', 'Timeline filter criteria'],
+    plannedOutputs: ['Ordered audit ledger', 'Causal event inspection records'],
+    backendEndpoint: '/api/audit-log',
+  },
+] as const;

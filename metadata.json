@@ -1,0 +1,8 @@
+{
+  "name": "WHO OWNS THIS INCIDENT?",
+  "description": "Reliable Incident Ownership Under Intermittent Connectivity. An educational software simulation demonstrating how emergency incident ownership is tracked and reconciled under simulated network partitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
